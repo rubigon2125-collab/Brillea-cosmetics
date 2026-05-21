@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRILLEA COSMETICS</title>
+    <!-- Tipografías elegantes y legibles -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables con tus colores oficiales */
+        :root {
+            --color-primary: #C61129;   /* Rojo vibrante para resaltar */
+            --color-accent: #E85767;    /* Rosa fuerte para submenús y botones */
+            --color-light: #FF9EBD;     /* Rosa pastel para fondos suaves y detalles */
+            --color-dark: #1a1a1a;       /* Contraste oscuro para textos principales */
+            --color-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff9fb; /* Fondo sutil para que resalten los tonos rosa */
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* Encabezado Principal */
+        header {
+            background-color: var(--color-white);
+            text-align: center;
+            padding: 30px 10px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-primary);
+            font-size: 3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--color-accent);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Menú de Navegación */
+        nav {
+            background-color: var(--color-primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li a {
+            display: block;
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 15px 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--color-accent);
+        }
+
+        /* Contenedor de Secciones */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--color-white);
+            padding: 40px;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(232, 87, 103, 0.1);
+            border-left: 5px solid var(--color-light);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--color-light);
+            padding-bottom: 10px;
+        }
+
+        /* Sección Catálogo e Precios */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            border: 1px solid #ffe3ec;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #fff5f7);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card h3 {
+            color: var(--color-dark);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .price {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        /* Tonos Disponibles */
+        .shades-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .shade-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .shade-item h4 {
+            color: var(--color-accent);
+            margin-bottom: 12px;
+        }
+
+        .circles-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .shade-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .shade-circle:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-dark);
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        /* Formularios y Botones */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--color-light);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--color-dark);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        button {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--color-accent);
+        }
+
+        /* Secciones de Pedidos y Rastreador */
+        .flex-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .flex-container {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Panel de Control Excel / Rastreo */
+        .excel-box, .tracker-box {
+            background: #fcf8f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--color-accent);
+            margin-top: 20px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid var(--color-light);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .btn-excel {
+            background-color: #217346; /* Verde Excel original */
+            margin-top: 15px;
+        }
+        .btn-excel:hover {
+            background-color: #1a5c38;
+        }
+
+        /* Estado del Rastreo animado sutilmente */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .status-step {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ccc;
+            flex: 1;
+        }
+
+        .status-step.active {
+            color: var(--color-primary);
+        }
+
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado de la Marca -->
+    <header>
+        <h1>BRILLEA COSMETICS</h1>
+        <p>Resalta tu brillo natural</p>
+    </header>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#productos">Productos y Precios</a></li>
+            <li><a href="#tonos">Tonos Disponibles</a></li>
+            <li><a href="#pedidos">Hacer un Pedido</a></li>
+            <li><a href="#rastreo">Rastrear Ubicación</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECCIÓN 1: PRODUCTOS Y PRECIOS -->
+        <section id="productos">
+            <h2>Nuestros Productos</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Base de Maquillaje Velvet</h3>
+                    <p>Fórmula de alta cobertura con acabado mate sedoso.</p>
+                    <p class="price">$349.00 MXN</p>
+                </div>
+                <div class="product-card">
+                    <h3>Corrector Líquido Radiant</h3>
+                    <p>Oculta imperfecciones e ilumina la mirada al instante.</p>
+                    <p class="price">$199.00 MXN</p>
+                </div>
+                <div class="product-card">
+                    <h3>Labial Matte Infinito</h3>
+                    <p>Color intenso de larga duración que no reseca tus labios.</p>
+                    <p class="price">$159.00 MXN</p>
+                </div>
+                <div class="product-card">
+                    <h3>Gloss Brillo Espejo</h3>
+                    <p>Máximo volumen y destello holográfico no pegajoso.</p>
+                    <p class="price">$129.00 MXN</p>
+                </div>
+                <div class="product-card">
+                    <h3>Polvo Traslúcido HD</h3>
+                    <p>Sella el maquillaje y controla el brillo todo el día.</p>
+                    <p class="price">$229.00 MXN</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: TONOS DISPONIBLES -->
+        <section id="tonos">
+            <h2>Tonos Disponibles</h2>
+            <div class="shades-list">
+                <div class="shade-item">
+                    <h4>Bases Velvet & Correctores</h4>
+                    <div class="circles-container">
+                        <div class="shade-circle" style="background-color: #f7d5b3;" title="01 Porcelana"></div>
+                        <div class="shade-circle" style="background-color: #f3c193;" title="02 Marfil"></div>
+                        <div class="shade-circle" style="background-color: #e0aa79;" title="03 Vainilla"></div>
+                        <div class="shade-circle" style="background-color: #c68e5a;" title="04 Almendra"></div>
+                        <div class="shade-circle" style="background-color: #a16e3f;" title="05 Caramelo"></div>
+                    </div>
+                </div>
+                <div class="shade-item">
+                    <h4>Labiales Matte & Glosses</h4>
+                    <div class="circles-container">
+                        <div class="shade-circle" style="background-color: #b72836;" title="Red Passion"></div>
+                        <div class="shade-circle" style="background-color: #df6d82;" title="Pink Dream"></div>
+                        <div class="shade-circle" style="background-color: #9c5157;" title="Nude Chic"></div>
+                        <div class="shade-circle" style="background-color: #e27d60;" title="Peach Kiss"></div>
+                        <div class="shade-circle" style="background-color: #fca1be;" title="Crystal Gloss"></div>
+                    </div>
+                </div>
+                <div class="shade-item">
+                    <h4>Polvos Traslúcidos</h4>
+                    <div class="circles-container">
+                        <div class="shade-circle" style="background-color: #fffaf0;" title="01 Transparente Pure"></div>
+                        <div class="shade-circle" style="background-color: #faebd7;" title="02 Banana Light"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3 Y 4: PEDIDOS, EXCEL Y RASTREO -->
+        <div class="flex-container">
+            
+            <!-- Bloque Izquierdo: Formulario de Pedido -->
+            <section id="pedidos">
+                <h2>Realizar Pedido</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" required placeholder="Ej. María González">
+                    </div>
+                    <div class="form-group">
+                        <label for="producto">Producto deseado:</label>
+                        <select id="producto" required>
+                            <option value="Base Velvet - $349">Base Velvet - $349.00</option>
+                            <option value="Corrector Radiant - $199">Corrector Radiant - $199.00</option>
+                            <option value="Labial Matte - $159">Labial Matte - $159.00</option>
+                            <option value="Gloss Espejo - $129">Gloss Espejo - $129.00</option>
+                            <option value="Polvo HD - $229">Polvo HD - $229.00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion">Dirección de Entrega:</label>
+                        <input type="text" id="direccion" required placeholder="Calle, Número, Colonia y Ciudad">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Número de Teléfono:</label>
+                        <input type="tel" id="telefono" required placeholder="10 dígitos">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago">Método de Pago:</label>
+                        <select id="pago" required>
+                            <option value="Tarjeta de Crédito/Débito">Tarjeta de Crédito/Débito</option>
+                            <option value="Transferencia SPEI">Transferencia SPEI</option>
+                            <option value="Efectivo en OXXO">Efectivo en Tiendas OXXO</option>
+                        </select>
+                    </div>
+                    <button type="submit">Confirmar y Generar Pedido</button>
+                </form>
+            </section>
+
+            <!-- Bloque Derecho: Gestión de Pedidos (Excel Simulador) y Rastreador -->
+            <div>
+                <section id="administrador">
+                    <h2>Base de Datos Interna (Excel)</h2>
+                    <p style="font-size: 0.9rem;">Aquí se registran las ventas automáticamente. Puedes descargar la lista directo a formato Excel.</p>
+                    
+                    <div class="excel-box">
+                        <div class="table-responsive">
+                            <table id="excelTable">
+                               <thead>
+                                   <tr>
+                                       <th>ID Pedido</th>
+                                       <th>Cliente</th>
+                                       <th>Producto</th>
+                                       <th>Dirección</th>
+                                       <th>Teléfono</th>
+                                       <th>Pago</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <!-- Los pedidos de los clientes aparecerán aquí dinámicamente -->
+                               </tbody>
+                            </table>
+                        </div>
+                        <button class="btn-excel" onclick="exportarExcel()">Descargar Archivo Excel (.csv)</button>
+                    </div>
+                </section>
+
+                <section id="rastreo">
+                    <h2>Rastrea tu Pedido</h2>
+                    <p style="font-size: 0.9rem;">Ingresa el ID de tu pedido para verificar en qué parte del camino se encuentra.</p>
+                    
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="text" id="searchId" placeholder="Ej: BRILLEA-101">
+                    </div>
+                    <button type="button" onclick="rastrearPedido()">Consultar Ubicación</button>
+
+                    <div class="tracker-box" id="trackerResult" style="display: none;">
+                        <p><strong>Ubicación Actual:</strong> <span id="currentLocation" style="color: var(--color-primary); font-weight: 600;"></span></p>
+                        <div class="status-bar">
+                            <div class="status-step" id="step1">Recibido</div>
+                            <div class="status-step" id="step2">En Almacén</div>
+                            <div class="status-step" id="step3">En Tránsito</div>
+                            <div class="status-step" id="step4">Entregado</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 BRILLEA COSMETICS. Todos los derechos reservados. Diseñado con Amor y Brillo.</p>
+    </footer>
+
+    <!-- LÓGICA EN JAVASCRIPT -->
+    <script>
+        // Array global para simular el almacenamiento de datos
+        let databasePedidos = [];
+        let contadorPedidos = 101; // Inicia ID en 101
+
+        // Manejador del Formulario
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevenir recarga de página
+
+            // Captura de valores de los inputs
+            const nombre = document.getElementById('nombre').value;
+            const producto = document.getElementById('producto').value;
+            const direccion = document.getElementById('direccion').value;
+            const telefono = document.getElementById('telefono').value;
+            const pago = document.getElementById('pago').value;
+            const idPedido = `BRILLEA-${contadorPedidos++}`;
+
+            // Crear el objeto del registro del pedido
+            const nuevoPedido = { idPedido, nombre, producto, direccion, telefono, pago };
+            databasePedidos.push(nuevoPedido);
+
+            // Actualizar la vista de la tabla de Excel en pantalla
+            const tbody = document.getElementById('excelTable').getElementsByTagName('tbody')[0];
+            const nuevaFila = tbody.insertRow();
+            
+            nuevaFila.innerHTML = `
+                <td><strong>${idPedido}</strong></td>
+                <td>${nombre}</td>
+                <td>${producto}</td>
+                <td>${direccion}</td>
+                <td>${telefono}</td>
+                <td>${pago}</td>
+            `;
+
+            // Alerta visual de éxito al cliente
+            alert(`¡Gracias por tu compra, ${nombre}!\nTu pedido ha sido guardado.\nGuarda tu ID de Rastreo: ${idPedido}`);
+            
+            // Limpiar formulario
+            document.getElementById('orderForm').reset();
+        });
+
+        // Función para exportar a un archivo ejecutable en Excel (.CSV)
+        function exportarExcel() {
+            if(databasePedidos.length === 0) {
+                alert("Aún no hay registros de pedidos para exportar.");
+                return;
+            }
+
+            // Encabezados del formato CSV separado por comas
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // El \uFEFF ayuda a que Excel lea acentos correctamente
+            csvContent += "ID Pedido,Cliente,Producto,Direccion,Telefono,Metodo de Pago\n";
+
+            // Recorrer los objetos de la base de datos para agregarlos por filas
+            databasePedidos.forEach(pedido => {
+                // Quitamos comas internas de los campos para que no rompa las celdas del archivo Excel
+                let row = `"${pedido.idPedido}","${pedido.nombre}","${pedido.producto}","${pedido.direccion}","${pedido.telefono}","${pedido.pago}"`;
+                csvContent += row + "\n";
+            });
+
+            // Crear un enlace invisible de descarga automática
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Pedidos_Brillea_Cosmetics.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Sistema Simulado de Rastreo
+        function rastrearPedido() {
+            const searchId = document.getElementById('searchId').value.trim().toUpperCase();
+            const pedidoEncontrado = databasePedidos.find(p => p.idPedido === searchId);
+
+            const trackerResult = document.getElementById('trackerResult');
+            const currentLocation = document.getElementById('currentLocation');
+
+            // Limpiar clases activas previas
+            document.querySelectorAll('.status-step').forEach(step => step.classList.remove('active'));
+
+            if (!pedidoEncontrado) {
+                alert("El ID introducido no coincide con ningún pedido registrado.");
+                trackerResult.style.display = "none";
+                return;
+            }
+
+            trackerResult.style.display = "block";
+
+            // Simulamos estados aleatorios del trayecto en base al número telefónico/ID
+            const estados = [
+                { loc: "Almacén Central - Preparando empaque", steps: ['step1', 'step2'] },
+                { loc: "Centro de Distribución Regional - En ruta local", steps: ['step1', 'step2', 'step3'] },
+                { loc: "Repartidor en Zona Cercana a tu domicilio", steps: ['step1', 'step2', 'step3'] },
+                { loc: "Entregado con éxito en destino", steps: ['step1', 'step2', 'step3', 'step4'] }
+            ];
+            
+            // Tomamos una etapa aleatoria del trayecto para simular dinamismo
+            const estadoActual = estados[Math.floor(Math.random() * estados.length)];
+            currentLocation.innerText = estadoActual.loc;
+            
+            // Iluminamos el progreso visual
+            estadoActual.steps.forEach(stepId => {
+                document.getElementById(stepId).classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
